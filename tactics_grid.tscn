@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=4 uid="uid://cgf41h0s16klj"]
+
+[ext_resource type="Script" uid="uid://dgl6e7b16egow" path="res://tactics_grid.gd" id="1_lea1a"]
+[ext_resource type="PackedScene" uid="uid://d1knigu6yin4i" path="res://grid_gui/grid_gui.tscn" id="2_ee25g"]
+[ext_resource type="PackedScene" uid="uid://bukk8uxy3ep80" path="res://addons/gdtactics/grid_generator.tscn" id="3_ee25g"]
+[ext_resource type="Script" uid="uid://crfi70heiigw5" path="res://grid_team/grid_player_team.gd" id="3_yuqgg"]
+[ext_resource type="Script" uid="uid://cpnpncngffp4w" path="res://grid_team/grid_ai_team.gd" id="5_vppei"]
+
+[node name="TacticsGrid" type="Node2D"]
+script = ExtResource("1_lea1a")
+metadata/_custom_type_script = "uid://dgl6e7b16egow"
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="GridGUI" parent="." instance=ExtResource("2_ee25g")]
+
+[node name="GridGenerator" parent="GridGUI" instance=ExtResource("3_ee25g")]
+position = Vector2(5.0000005, 0)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAABAAEAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAADAAMAAAAAAAAAAAADAAIAAAAAAAAAAAACAAIAAAAAAAAAAAACAAEAAAAAAAAAAAAAAP//AAAAAAAAAAABAAEAAAAAAAAAAAAFAAEAAAABAAEAAAAEAAAAAAABAAEAAAAEAP//AAABAAEAAAADAP//AAABAAEAAAACAP//AAABAAEAAAA=")
+grid_dimensions = Rect2i(0, -1, 6, 5)
+grid = PackedInt32Array(0, 0, 0, 0, 3, 3, 3, 0, 0, 0, 3, 3, 3, 3, 0, 0, 0, 3, 3, 3, 3, 0, 0, 3, 0, 3, 3, 3, 3, 3)
+
+[node name="GridPlayerTeam" type="Node2D" parent="GridGUI"]
+script = ExtResource("3_yuqgg")
+metadata/_custom_type_script = "uid://crfi70heiigw5"
+
+[node name="GridAiTeam" type="Node2D" parent="GridGUI"]
+script = ExtResource("5_vppei")
+metadata/_custom_type_script = "uid://cpnpncngffp4w"

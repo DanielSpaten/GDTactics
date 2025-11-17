@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://dd8qx7q88bxi0"]
+
+[ext_resource type="Script" uid="uid://bnqhdc38emnta" path="res://grid_gui/grid_tile.gd" id="1_s0tjp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8wjtg"]
+size = Vector2(16, 16)
+
+[node name="GridTile" type="StaticBody2D"]
+script = ExtResource("1_s0tjp")
+metadata/_custom_type_script = "uid://bnqhdc38emnta"
+
+[node name="CollisionShape" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_8wjtg")

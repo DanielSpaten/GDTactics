@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="TileFilter" load_steps=2 format=3 uid="uid://bfhiemqolmden"]
+
+[ext_resource type="Script" uid="uid://43ytg4r5gs3h" path="res://addons/gdtactics/grid/TileFilter.gd" id="1_uxruo"]
+
+[resource]
+script = ExtResource("1_uxruo")
+end_on_stops = true
+metadata/_custom_type_script = "uid://43ytg4r5gs3h"

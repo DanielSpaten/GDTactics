@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://bukk8uxy3ep80"]
+
+[ext_resource type="Texture2D" uid="uid://b4brfenwubkv7" path="res://addons/gdtactics/TileTypes.png" id="1_761lh"]
+[ext_resource type="Script" uid="uid://bb44vupiyrmmo" path="res://addons/gdtactics/grid_generator.gd" id="2_761lh"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dldlr"]
+texture = ExtResource("1_761lh")
+texture_region_size = Vector2i(10, 10)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+3:1/0 = 0
+2:1/0 = 0
+1:1/0 = 0
+0:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_riqld"]
+tile_size = Vector2i(10, 10)
+sources/0 = SubResource("TileSetAtlasSource_dldlr")
+
+[node name="GridGenerator" type="TileMapLayer"]
+self_modulate = Color(1, 1, 1, 0.7411765)
+tile_set = SubResource("TileSet_riqld")
+script = ExtResource("2_761lh")
+grid_dimensions = Rect2i(4, 0, 1, 1)
+grid = PackedInt32Array(3)

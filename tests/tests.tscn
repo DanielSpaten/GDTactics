@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://muf0r1067ar0"]
+
+[ext_resource type="Script" uid="uid://vkqs27swk0qc" path="res://tests/general_tests.gd" id="1_rr61f"]
+[ext_resource type="Script" uid="uid://43ytg4r5gs3h" path="res://addons/gdtactics/grid/TileFilter.gd" id="2_mlp16"]
+
+[sub_resource type="Resource" id="Resource_qpm35"]
+script = ExtResource("2_mlp16")
+stop = 21
+handle = 2
+metadata/_custom_type_script = "uid://43ytg4r5gs3h"
+
+[node name="Tests" type="Node"]
+script = ExtResource("1_rr61f")
+move_filter = SubResource("Resource_qpm35")
+metadata/_custom_type_script = "uid://vkqs27swk0qc"
