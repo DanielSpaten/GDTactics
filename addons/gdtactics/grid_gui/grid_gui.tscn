@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://d1knigu6yin4i"]
 
-[ext_resource type="Script" uid="uid://bghmcbgswqiu8" path="res://grid_gui/grid_gui.gd" id="1_suqsi"]
-[ext_resource type="Script" uid="uid://bsh8ifyr3fvmt" path="res://grid_gui/grid_interactor.gd" id="2_egalh"]
+[ext_resource type="Script" uid="uid://bghmcbgswqiu8" path="res://addons/gdtactics/grid_gui/grid_gui.gd" id="1_suqsi"]
+[ext_resource type="Script" uid="uid://bsh8ifyr3fvmt" path="res://addons/gdtactics/grid_gui/grid_interactor.gd" id="2_egalh"]
 
 [node name="GridGUI" type="Node2D"]
 script = ExtResource("1_suqsi")

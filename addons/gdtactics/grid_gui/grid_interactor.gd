@@ -14,7 +14,7 @@ var _on_unhover: Callable
 var _ray_query_parameters: PhysicsPointQueryParameters2D = PhysicsPointQueryParameters2D.new()
 
 ## ---- Onready Vars ----
-@onready var direct_space_state: PhysicsDirectSpaceState2D = get_viewport().get_camera_2d().get_world_2d().direct_space_state
+@onready var direct_space_state: PhysicsDirectSpaceState2D = get_viewport().world_2d.direct_space_state
 
 ## ---- Signal ----
 signal selected(selection: CollisionObject2D)

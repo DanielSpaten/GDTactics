@@ -11,6 +11,7 @@ var grid_gui: GridGUI
 var _dead: bool
 ## ---- Signals ----
 signal died()
+signal action_finished()
 
 ## ---- Built-in Methods ----
 
@@ -24,4 +25,11 @@ func die() -> void:
 	#animator.play("death")
 	#await animator.finished
 	queue_free()
+
+func highlight() -> void:
+	return
+
+func unhighlight() -> void:
+	return
+	
 ## ---- Private Methods ----

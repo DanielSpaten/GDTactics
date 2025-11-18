@@ -10,14 +10,13 @@ func get_action_data(grid: Grid, entity: GridEntity) -> ActionData:
 
 ## ---- Abstract Methods ----
 @abstract
+func on_preview_hover(grid_gui: GridGUI, action_data: ActionData) -> void
+
+@abstract
+func on_preview_unhover(grid_gui: GridGUI, action_data: ActionData) -> void
+
+@abstract
 func selection(grid_gui: GridGUI, action_data: ActionData) -> void
-
-@abstract
-func on_hover(grid_gui: GridGUI, action_data: ActionData) -> void
-
-@abstract
-func on_unhover(grid_gui: GridGUI, action_data: ActionData) -> void
-
 
 ## ---- Private Methods ----
 @abstract

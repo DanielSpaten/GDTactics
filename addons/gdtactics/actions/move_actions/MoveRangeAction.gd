@@ -1,13 +1,13 @@
 class_name MoveRangeAction extends MoveAction
 
 ## ---- Export Vars ----
-@export_range(1, 20, 1) var move_range: int = 3
-@export_range(0, 20, 1) var minimum_range: int = 1
+@export_range(1, 100, 1) var move_range: int = 3
+@export_range(0, 100, 1) var minimum_range: int = 1
 @export var filter: TileFilter
 
 
 ## ---- Public Methods ----
-func on_hover(grid_gui: GridGUI, action_data: ActionData) -> void:
+func on_preview_hover(grid_gui: GridGUI, action_data: ActionData) -> void:
 	grid_gui.activate_tiles(
 		"move_preview", 
 		action_data.data as PackedVector2Array, 
@@ -18,33 +18,21 @@ func on_hover(grid_gui: GridGUI, action_data: ActionData) -> void:
 		}
 	)
 
-func on_unhover(grid_gui: GridGUI, _action_data: ActionData) -> void:
+func on_preview_unhover(grid_gui: GridGUI, _action_data: ActionData) -> void:
 	grid_gui.clear_tiles("move_preview")
 
 
 func selection(grid_gui: GridGUI, action_data: ActionData) -> void:
-	grid_gui.activate_tiles(
-		"move", 
+	var tile: GridTile = await grid_gui.select_tile(
 		action_data.data as PackedVector2Array,
-		true,
-		{"Type": GridTile.WALK, "Start": action_data.actor.get_grid_position()}
-		
+		{"Type": GridTile.WALK, "Start": action_data.actor.get_grid_position()},
+		_on_selection_hover,
+		_on_selection_unhover
 	)
-	mouse_selector.start_observing(
-		0,
-		_on_selection_hover, 
-		_on_selection_unhover,
-	)
-	
-	var tile: GridTile = await mouse_selector.selected
-	action_data.actor.battle_hub.grid_gui.clear_tiles("move")
-	action_data.actor.highlight()
-	
 	if tile:
 		_execute(action_data, tile)
 	else:
-		mouse_selector.stop_observing()
-		return # TODO 
+		return # TODO Cancel Action 
 
 
 ## ---- Private Methods ----
@@ -71,5 +59,5 @@ func _on_selection_hover(tile: GridTile) -> void:
 func _on_selection_unhover(tile: GridTile) -> void:
 	tile.unhighlight()
 
-func _calculate_data(battle_grid: Grid, entity: GridEntity) -> PackedVector2Array:
+func _calculate_data(battle_grid: Grid, entity: GridEntity) -> TilePath:
 	return battle_grid.get_reachable_tiles(entity.get_grid_position(), move_range, filter, minimum_range)

@@ -5,10 +5,6 @@ var _entity_id_counter: int = 0
 var _entity_positions: Dictionary[int, Vector2i]
 var _team_id_counter: int = 0
 
-## Bits
-## 0-1 (2 Bits): Tile Type: Blocked, Blocked_See_Through, Walkable, (Stopping?)
-## 2-7 (6 Bits): Entity-ID = 2**6
-## Sum: 8 Bits
 var _grid: PackedInt32Array
 var _grid_dimensions: Rect2i
 var _offset: Vector2i

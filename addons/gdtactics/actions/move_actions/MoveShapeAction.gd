@@ -1,4 +1,4 @@
-class_name GridTeamBehaviour extends Resource
+class_name MoveShapeAction extends Node
 
 ## ---- Constants ----
 

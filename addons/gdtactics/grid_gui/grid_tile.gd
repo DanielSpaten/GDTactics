@@ -27,11 +27,13 @@ var _base_frame: int
 @onready var sprite: Sprite2D = $Sprite as Sprite2D
 @onready var animator: AnimationPlayer = $AnimationPlayer as AnimationPlayer
 
+func _ready() -> void:
+	deactivate()
+
 ## ---- Public Methods ----
 func activate(frame: int, collidable: bool, custom_data: Dictionary[String, Variant]) -> void:
 	sprite.frame = frame
 	_base_frame = frame
-	
 	data = custom_data
 	
 	if collidable:

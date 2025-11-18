@@ -1,0 +1,33 @@
+[gd_scene load_steps=7 format=3 uid="uid://cgf41h0s16klj"]
+
+[ext_resource type="Script" uid="uid://dgl6e7b16egow" path="res://grid_encounter.gd" id="1_4bsb2"]
+[ext_resource type="Script" uid="uid://de1fk2c3qiqyq" path="res://addons/gdtactics/turn_system/side_based_turn_system.gd" id="2_53peh"]
+[ext_resource type="PackedScene" uid="uid://bukk8uxy3ep80" path="res://addons/gdtactics/grid_gui/grid_generator.tscn" id="2_ktvwk"]
+[ext_resource type="Script" uid="uid://crfi70heiigw5" path="res://addons/gdtactics/teams/grid_player_team.gd" id="3_53peh"]
+[ext_resource type="Script" uid="uid://cpnpncngffp4w" path="res://addons/gdtactics/teams/grid_ai_team.gd" id="4_sibml"]
+
+[sub_resource type="Resource" id="Resource_sibml"]
+script = ExtResource("2_53peh")
+metadata/_custom_type_script = "uid://de1fk2c3qiqyq"
+
+[node name="GridEncounter" type="Node2D"]
+script = ExtResource("1_4bsb2")
+turn_system = SubResource("Resource_sibml")
+metadata/_custom_type_script = "uid://dgl6e7b16egow"
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="GridGenerator" parent="." instance=ExtResource("2_ktvwk")]
+scale = Vector2(1.6, 1.6)
+grid_dimensions = Rect2i(0, 0, 1, 1)
+grid = PackedInt32Array(19)
+
+[node name="GridPlayerTeam" type="Node2D" parent="GridGenerator"]
+position = Vector2(-5.0000005, 0)
+script = ExtResource("3_53peh")
+metadata/_custom_type_script = "uid://crfi70heiigw5"
+
+[node name="GridAiTeam" type="Node2D" parent="GridGenerator"]
+position = Vector2(-5.0000005, 0)
+script = ExtResource("4_sibml")
+metadata/_custom_type_script = "uid://cpnpncngffp4w"
